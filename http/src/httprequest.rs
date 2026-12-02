@@ -55,7 +55,35 @@ impl From<String> for httprequest {
         let mut parsed_headers = HashMap::new();
         let mut parsed_msg_body = "";
 
-
+        // Read each line for incoming request
+        for line in req.lines() {
+            // If line is request line call the function
+            process_req_line();
+            if line.contains("HTTP") {
+                let (method, recource, version) = process_req_line(line);
+                parsed_method = method;
+                parsed_version = version;
+                parsed_recource = recource;
+                // If line read is header line call this function
+                process_header_line();
+            } else if line.contains(":") {
+                let (key, value) = process_header_line(line);
+                parsed_headers.insert(key, value);
+                // If it is blank do nothing
+            } else if line.len() == 0 {
+                // Do nothing ,treat as message body
+            } else {
+                parsed_msg_body = line;
+            }
+        }
+        //Parse the incoming http request to the struct
+        HttpRequest {
+            method: parsed_method,
+            version: parsed_version,
+            recource: parsed_recource,
+            headers: parsed_headers,
+            msg_body: parsed_msg_body.to_string(),
+        }
     }
 }
 
