@@ -47,6 +47,18 @@ impl From<&str> for Version {
     }
 }
 
+impl From<String> for httprequest {
+    fn from(req: String) -> Self {
+        let mut parsed_method = Method::uninitialized;
+        let mut parsed_version = Version::V1_1;
+        let mut parsed_recource = Recource::Path("".to_string());
+        let mut parsed_headers = HashMap::new();
+        let mut parsed_msg_body = "";
+
+
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
