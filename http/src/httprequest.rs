@@ -82,7 +82,7 @@ impl From<String> for HttpRequest {
             version: parsed_version,
             recource: parsed_recource,
             headers: parsed_headers,
-            msg_body: parsed_msg_body.to_string(),
+            msg_body: parsed_msg_body.to_string()-,
         }
     }
 fn process_req_line(s: &str) -> (Method, Recource, Version) {
@@ -91,7 +91,18 @@ fn process_req_line(s: &str) -> (Method, Recource, Version) {
     let mut words = s.split_whitespace();
 
     //Extract HTTP method from the words part of request line
+    let method  = words.next.unwrap();
+    //Extract the recource (URI/URL) from the second part of the request line
+    let  recource = words.next.unwrap();
+    //Extract the HTTP version from third part of request line 
+    let  line = words.next.unwrap();
 
+
+    (
+method.into,
+Recource::Path(recource.to_string()),
+version.into(),
+)
 }
 
 }
