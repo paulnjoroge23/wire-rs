@@ -19,7 +19,7 @@ pub enum Recource {
     Path(String),
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub struct HttpRequest {
     pub method: Method,
     pub version: Version,
@@ -47,7 +47,7 @@ impl From<&str> for Version {
     }
 }
 
-impl From<String> for httprequest {
+impl From<String> for HttpRequest {
     fn from(req: String) -> Self {
         let mut parsed_method = Method::uninitialized;
         let mut parsed_version = Version::V1_1;
@@ -85,7 +85,17 @@ impl From<String> for httprequest {
             msg_body: parsed_msg_body.to_string(),
         }
     }
+fn process_req_line(s: &str) -> (Method, Recource, Version) {
+//Parse the request line into individual chunks by whitespaces
+
+    let mut words = s.split_whitespace();
+
+    //Extract HTTP method from the words part of request line
+
 }
+
+}
+
 
 #[cfg(test)]
 mod tests {
@@ -102,4 +112,8 @@ mod tests {
         let v: Version = "HTTP/1.1".into();
         assert_eq!(v, Version::V1_1);
     }
+
+    //#[test]
+    //fn http_request_into() {
+    //}
 }
